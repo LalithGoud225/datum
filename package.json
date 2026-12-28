@@ -1,0 +1,44 @@
+{
+  "name": "datum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Datum: the living blueprint of your body and mind. A local-first tracker that tells you what to work on next.",
+  "homepage": "https://lalithgoud225.github.io/datum/",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "assets": "node scripts/make-assets.cjs",
+    "deploy:pages": "npm run build && npx gh-pages --dist dist --dotfiles --nojekyll",
+    "test:e2e": "node tests/e2e/flow.cjs",
+    "test:a11y": "node tests/e2e/a11y.cjs",
+    "test:offline": "node tests/e2e/offline.cjs",
+    "test:browser": "node tests/e2e/flow.cjs && node tests/e2e/a11y.cjs && node tests/e2e/offline.cjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/manrope": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "gh-pages": "^6.3.0",
+    "playwright": "~1.63.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}
