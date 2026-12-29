@@ -49,13 +49,16 @@ export function parseLabText(text: string): ParseResult {
   for (const line of lines) {
     if (IGNORE.test(line)) continue;
     const lower = line.toLowerCase();
-    let found: { def: MarkerDef; end: number } | null = null;
+    // The name that starts earliest wins, then the longest: "eGFR (CKD-EPI creatinine)" is eGFR.
+    let found: { def: MarkerDef; start: number; len: number; end: number } | null = null;
     for (const { alias, def } of ALIASES) {
+      if (def.exclude?.test(line)) continue;
       const re = new RegExp(`(^|[^a-z0-9])${escapeRe(alias)}(?=[^a-z0-9]|$)`, "i");
       const m = re.exec(lower);
-      if (m) {
-        found = { def, end: m.index + m[0].length };
-        break;
+      if (!m) continue;
+      const start = m.index + m[1].length;
+      if (!found || start < found.start || (start === found.start && alias.length > found.len)) {
+        found = { def, start, len: alias.length, end: m.index + m[0].length };
       }
     }
     if (!found || seen.has(found.def.key)) continue;

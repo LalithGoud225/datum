@@ -155,6 +155,15 @@ export function demoState(asOf: ISODate): DatumState {
     lab("ferritin", 118, "ng/mL", 30, 400),
     lab("hemoglobin", 15.1, "g/dL", 13, 17.7),
     lab("tsh", 1.9, "mIU/L", 0.45, 4.5),
+    lab("alt", 24, "U/L", 0, 44),
+    lab("ast", 22, "U/L", 0, 40),
+    lab("alp", 72, "U/L", 44, 147),
+    lab("ggt", 21, "U/L", 0, 65),
+    lab("bili", 0.7, "mg/dL", 0.1, 1.2),
+    lab("albumin", 4.4, "g/dL", 3.5, 5.0),
+    lab("platelets", 245, "×10⁹/L", 150, 450),
+    lab("creatinine", 0.94, "mg/dL", 0.76, 1.27),
+    lab("egfr", 104, "mL/min/1.73m²", 59),
   ];
 
   const trials: Trial[] = [
@@ -188,6 +197,7 @@ export function demoState(asOf: ISODate): DatumState {
     profile: newProfile({
       name: "Demo subject",
       heightCm: 176,
+      birthYear: 1991,
       bmiScale: "who",
       units: "metric",
       goals: ["focus", "sleep", "weight"],

@@ -9,6 +9,9 @@ const GROUPS: Array<[string, string[]]> = [
   ["Eyes", ["aoa2023", "aao2020", "talens2023"]],
   ["Heart", ["aha2025", "ahaHeartRate", "ncep2002"]],
   ["Metabolism", ["whoBmi", "who2004", "nice2025", "ashwell2012", "ada", "cdcWeight", "efsa2010", "whoDiet", "iom2011", "endo2024"]],
+  ["Anatomy", ["openstaxAP", "openstaxSkeleton", "openstaxHeart", "openstaxCardiac", "ochs2004", "azevedo2009", "eyerounds", "mosteller1987", "leong2015", "chang2015"]],
+  ["Liver and digestion", ["openstaxLiver", "openstaxStomach", "openstaxBioDigestion", "statpearlsLiver", "michalopoulos2021", "younossi2023", "chalasani2018", "kwo2017", "sterling2006", "rinella2023", "lee2014", "helander2014", "kiela2016", "sender2016", "who2023fibre"]],
+  ["Kidneys", ["openstaxUrine", "kdigo2024"]],
 ];
 
 export default function Evidence() {

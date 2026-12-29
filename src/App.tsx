@@ -16,18 +16,20 @@ const Review = lazy(() => import("./pages/Review"));
 const Settings = lazy(() => import("./pages/Settings"));
 const Evidence = lazy(() => import("./pages/Evidence"));
 const Import = lazy(() => import("./pages/Import"));
+const Anatomy = lazy(() => import("./pages/Anatomy"));
 
 const NAV = [
   { to: "/", label: "Today", key: "" },
   { to: "/log", label: "Log", key: "log" },
   { to: "/focus", label: "Focus", key: "focus" },
   { to: "/body", label: "Body", key: "body" },
+  { to: "/anatomy", label: "Anatomy", key: "anatomy" },
   { to: "/study", label: "Study", key: "study" },
   { to: "/review", label: "Review", key: "review" },
   { to: "/settings", label: "Settings", key: "settings" },
 ];
 
-const SHORTCUTS: Record<string, string> = { t: "/", h: "/", l: "/log", f: "/focus", b: "/body", s: "/study", r: "/review", ",": "/settings" };
+const SHORTCUTS: Record<string, string> = { t: "/", h: "/", l: "/log", f: "/focus", b: "/body", a: "/anatomy", s: "/study", r: "/review", ",": "/settings" };
 
 export function DatumMark({ size = 22 }: { size?: number }) {
   return (
@@ -113,6 +115,8 @@ export default function App() {
         return <Evidence />;
       case "import":
         return <Import />;
+      case "anatomy":
+        return <Anatomy plate={route.path[1]} />;
       default:
         return <NotFound />;
     }
@@ -216,6 +220,7 @@ export default function App() {
             ["L", "Log today"],
             ["F", "Focus plan"],
             ["B", "Body and labs"],
+            ["A", "Anatomy atlas"],
             ["S", "Study timer"],
             ["R", "Weekly review"],
             [",", "Settings"],
