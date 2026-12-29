@@ -41,6 +41,9 @@ Datum is a self-tracking tool, not a medical device, and nothing here is medical
 | [Comprehensive adult eye and vision examination, 2nd edition](https://www.aoa.org/about-the-aoa/press-room/press-releases/updated-clinical-guideline-reinforces-importance-of-annual-eye-exams-comprehensive-eye-care-with-doctors-of-optometry)<br>American Optometric Association evidence-based guideline, 2023 | Adults aged 18–64 should have a comprehensive eye exam every year. |
 | [Tips for easing eye strain from screen time](https://www.aao.org/newsroom/news-releases/detail/protect-your-eyes-in-home-office)<br>American Academy of Ophthalmology | Every 20 minutes, look at something 20 feet away for 20 seconds; keep screens about an arm's length away. |
 | [The effects of breaks on digital eye strain, dry eye and binocular vision: testing the 20-20-20 rule](https://pubmed.ncbi.nlm.nih.gov/35963776/)<br>Talens-Estarelles C et al. Cont Lens Anterior Eye 2023;46(2):101744 | 20-20-20 reminders reduced eye strain and dry-eye symptoms, but the benefit faded a week after the reminders stopped. |
+| [Sensory perception: vision](https://openstax.org/books/anatomy-and-physiology/pages/14-1-sensory-perception)<br>OpenStax Anatomy and Physiology, chapter 14 | The cornea and lens focus light on the retina, whose photoreceptors turn it into nerve signals. The fovea, at the centre of the retina, gives the sharpest vision; the optic disc, where the optic nerve leaves the eye, has no photoreceptors and makes a blind spot. |
+| [Optics and refraction for medical students](https://webeye.ophth.uiowa.edu/eyeforum/tutorials/optics-and-refraction-medical-students/index.htm)<br>University of Iowa Department of Ophthalmology, EyeRounds.org | The eye focuses with about 60 dioptres: about 43 from the cornea and about 20 from the lens. Astigmatism comes from a cornea curved more steeply in one direction. |
+| [Retinal detachment](https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinal-detachment)<br>National Eye Institute | Warning signs of a detached retina are a sudden increase in floaters, flashes of light, and a shadow or curtain over part of your vision. Anyone with these symptoms should see an eye doctor or go to the emergency room right away. |
 
 ## Heart
 
@@ -64,6 +67,65 @@ Datum is a self-tracking tool, not a medical device, and nothing here is medical
 | [Healthy diet fact sheet](https://www.who.int/news-room/fact-sheets/detail/healthy-diet)<br>World Health Organization | Eat at least 400 g (five portions) of fruit and vegetables a day. |
 | [Dietary reference intakes for calcium and vitamin D](https://doi.org/10.17226/13050)<br>Institute of Medicine (National Academies), 2011 | A vitamin D level of 20 ng/mL (50 nmol/L) meets the bone-health needs of most people. |
 | [Vitamin D for the prevention of disease](https://doi.org/10.1210/clinem/dgae290)<br>Demay MB et al. J Clin Endocrinol Metab 2024;109(8):1907–1947 | Advises against routine vitamin D testing in healthy adults under 75 and sets no target level. |
+
+## Anatomy
+
+| Source | What Datum uses |
+|---|---|
+| [Anatomy and Physiology 2e](https://openstax.org/details/books/anatomy-and-physiology-2e)<br>Betts JG et al. OpenStax, Rice University, 2022 | The atlas's descriptions of where each part sits and what it does follow this open university textbook. |
+| [The appendicular skeleton (chapter introduction)](https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction)<br>OpenStax Anatomy and Physiology 2e, chapter 8 | The adult skeleton has 80 axial bones (skull, spine, ribs) and 126 appendicular bones (limbs and girdles): 206 in all. |
+| [Heart anatomy](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy)<br>OpenStax Anatomy and Physiology 2e, section 19.1 | An adult heart is about the size of a fist and weighs about 250–300 g in females and 300–350 g in males. |
+| [Cardiac physiology](https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology)<br>OpenStax Anatomy and Physiology 2e, section 19.4 | Resting cardiac output averages about 5.25 L a minute (75 beats × 70 mL a beat), with a normal range of about 4–8 L. |
+| [The number of alveoli in the human lung](https://doi.org/10.1164/rccm.200308-1107OC)<br>Ochs M et al. Am J Respir Crit Care Med 2004;169(1):120–124 | Adult lungs hold about 480 million alveoli (range 274–790 million), more in larger lungs. |
+| [Simplified calculation of body-surface area](https://pubmed.ncbi.nlm.nih.gov/3657876/)<br>Mosteller RD. N Engl J Med 1987;317(17):1098 | Body surface area in m² = √(height in cm × weight in kg ÷ 3600). |
+| [Prognostic value of grip strength: findings from the PURE study](https://doi.org/10.1016/S0140-6736(14)62000-6)<br>Leong DP et al. Lancet 2015;386(9990):266–273 | In 139,691 adults in 17 countries, each 5 kg of lower grip strength went with a 16% higher risk of death; grip predicted death better than systolic blood pressure. Observational. |
+| [Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness](https://doi.org/10.1073/pnas.1418490112)<br>Chang AM et al. PNAS 2015;112(4):1232–1237 | Reading on a light-emitting tablet before bed cut evening melatonin by about 55%, delayed the body clock and lengthened the time to fall asleep, compared with a printed book. |
+
+## Liver and digestion
+
+| Source | What Datum uses |
+|---|---|
+| [Accessory organs in digestion: the liver, pancreas and gallbladder](https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder)<br>OpenStax Anatomy and Physiology 2e, section 23.6 | The liver is the body's largest gland, about 1.5 kg. Its cells make about a litre of bile a day; bile salts break fat into small droplets and are recycled from the gut back to the liver. |
+| [The stomach](https://openstax.org/books/anatomy-and-physiology/pages/23-4-the-stomach)<br>OpenStax Anatomy and Physiology, section 23.4 | Empty, the stomach is about the size of a fist; it can stretch to hold about 4 litres of food and fluid. |
+| [Digestive system](https://openstax.org/books/concepts-biology/pages/16-2-digestive-system)<br>OpenStax Concepts of Biology, section 16.2 | Stomach acid holds the stomach at about pH 1.5–2.5, where the enzyme pepsin starts digesting protein. |
+| [Physiology, liver](https://pubmed.ncbi.nlm.nih.gov/30571059/)<br>Kalra A et al. StatPearls, 2023 (PMID 30571059) | About 75% of the liver's blood arrives through the portal vein from the gut and 25% through the hepatic artery. |
+| [Liver regeneration: biological and pathological mechanisms and implications](https://doi.org/10.1038/s41575-020-0342-4)<br>Michalopoulos GK, Bhushan B. Nat Rev Gastroenterol Hepatol 2021;18:40–55 | The liver is the only solid organ that regrows after tissue loss, restoring its normal size relative to body weight. |
+| [The global epidemiology of nonalcoholic fatty liver disease and nonalcoholic steatohepatitis](https://doi.org/10.1097/HEP.0000000000000004)<br>Younossi ZM et al. Hepatology 2023;77(4):1335–1347 | About 30% of adults worldwide have fatty liver disease (NAFLD), and the share rose between 1990 and 2019. |
+| [The diagnosis and management of nonalcoholic fatty liver disease: practice guidance](https://www.aasld.org/sites/default/files/2022-06/NAFLD%20Guidance%202018.pdf)<br>Chalasani N et al. Hepatology 2018;67(1):328–357 | Losing 3–5% of body weight reduces liver fat; losing 7–10% improves most features of fatty-liver inflammation, including scarring. |
+| [ACG clinical guideline: evaluation of abnormal liver chemistries](https://doi.org/10.1038/ajg.2016.517)<br>Kwo PY, Cohen SM, Lim JK. Am J Gastroenterol 2017;112(1):18–35 | A healthy upper limit of normal for ALT is 29–33 IU/L in men and 19–25 IU/L in women, lower than many lab ranges. |
+| [Development of a simple noninvasive index to predict significant fibrosis (FIB-4)](https://doi.org/10.1002/hep.21178)<br>Sterling RK et al. Hepatology 2006;43(6):1317–1325 | FIB-4 = age × AST ÷ (platelets × √ALT) estimates liver scarring from routine blood tests. |
+| [AASLD practice guidance on the clinical assessment and management of NAFLD](https://doi.org/10.1097/HEP.0000000000000323)<br>Rinella ME et al. Hepatology 2023;77(5):1797–1835 | A FIB-4 below 1.3 makes advanced scarring unlikely; 1.3 or more (2.0 or more over 65) calls for further tests such as elastography. |
+| [Clinical utility of wireless motility capsule in gastrointestinal transit](https://doi.org/10.5056/jnm.2014.20.2.265)<br>Lee YY, Erdogan A, Rao SSC. J Neurogastroenterol Motil 2014;20(2):265–270 | Normal transit: stomach 2–5 h, small intestine 2–6 h, colon 10–59 h; mouth to anus 10–73 h. |
+| [Surface area of the digestive tract – revisited](https://doi.org/10.3109/00365521.2014.898326)<br>Helander HF, Fändriks L. Scand J Gastroenterol 2014;49(6):681–689 | The gut's inner surface is about 32 m², about 30 m² of it in the small intestine, mostly from folds, villi and microvilli. |
+| [Physiology of intestinal absorption and secretion](https://doi.org/10.1016/j.bpg.2016.02.007)<br>Kiela PR, Ghishan FK. Best Pract Res Clin Gastroenterol 2016;30(2):145–159 | About 8–9 litres of fluid pass into the small intestine each day; about 1.5 litres reach the colon and about 0.1 litre leaves in stool. |
+| [Revised estimates for the number of human and bacteria cells in the body](https://doi.org/10.1371/journal.pbio.1002533)<br>Sender R, Fuchs S, Milo R. PLoS Biol 2016;14(8):e1002533 | A reference adult carries about 38 trillion bacteria, most of them in the colon, and about 30 trillion human cells. |
+| [Carbohydrate intake for adults and children: WHO guideline](https://www.who.int/publications/i/item/9789240073593)<br>World Health Organization, 2023 | Adults should eat at least 25 g of naturally occurring dietary fibre a day. |
+
+## Lungs
+
+| Source | What Datum uses |
+|---|---|
+| [The process of breathing](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing)<br>OpenStax Anatomy and Physiology 2e, chapter 22 | Breathing in, the diaphragm and the external intercostal muscles contract and enlarge the chest, so the pressure in the lungs falls and air flows in; quiet breathing out is mostly passive recoil. A quiet breath (the tidal volume) is about 500 mL in adult men and 400 mL in women. |
+| [Gas exchange](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange)<br>OpenStax Anatomy and Physiology 2e, chapter 22 | Oxygen and carbon dioxide cross the thin respiratory membrane between the alveoli and the capillaries by diffusion, each moving from higher to lower partial pressure, with no energy needed. |
+| [Tobacco: fact sheet](https://www.who.int/news-room/fact-sheets/detail/tobacco)<br>World Health Organization | Tobacco kills up to half of the people who use it, and there is no safe level of exposure to second-hand tobacco smoke. |
+
+## Kidneys
+
+| Source | What Datum uses |
+|---|---|
+| [Gross anatomy of the kidney](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney)<br>OpenStax Anatomy and Physiology 2e, chapter 25 | Each kidney has about 1.3 million nephrons, the units that filter the blood. The cortex holds their filters; the medulla forms pyramids that drain through calyces into the renal pelvis. |
+| [Physiology of urine formation](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation)<br>OpenStax Anatomy and Physiology 2e, chapter 25 | The kidneys filter about 180 litres of fluid a day and return about 99% of it to the blood; urine output is about 1–2 litres a day. |
+| [Clinical practice guideline for the evaluation and management of chronic kidney disease](https://doi.org/10.1016/j.kint.2023.10.018)<br>KDIGO CKD Work Group. Kidney Int 2024;105(4S):S117–S314 | Stages kidney function by eGFR: G1 ≥90, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29, G5 <15. G1 and G2 count as kidney disease only with other signs of damage. |
+
+## Brain
+
+| Source | What Datum uses |
+|---|---|
+| [The central nervous system](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system)<br>OpenStax Anatomy and Physiology 2e, chapter 13 | The adult brain has four major regions: the cerebrum, the diencephalon (including the thalamus and hypothalamus), the brain stem and the cerebellum. The cerebral cortex, a wrinkled layer of grey matter, is divided into frontal, parietal, temporal and occipital lobes. |
+| [Nervous tissue](https://openstax.org/books/anatomy-and-physiology/pages/12-2-nervous-tissue)<br>OpenStax Anatomy and Physiology, chapter 12 | Neurons carry electrical signals: branched dendrites receive input, the cell body holds the nucleus, and the axon carries the signal on to synapses with other cells. Glial cells support the neurons, and some wrap axons in insulating myelin. |
+| [The action potential](https://openstax.org/books/anatomy-and-physiology/pages/12-4-the-action-potential)<br>OpenStax Anatomy and Physiology, chapter 12 | A resting neuron holds about −70 mV across its membrane. When input pushes it past a threshold it fires an action potential, an all-or-none pulse that travels down the axon; on a myelinated axon it jumps from one gap in the myelin to the next, which is faster. |
+| [Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain](https://doi.org/10.1002/cne.21974)<br>Azevedo FAC et al. J Comp Neurol 2009;513(5):532–541 | The adult human brain has about 86 billion neurons. |
+| [Stroke symptoms: B.E. F.A.S.T.](https://www.stroke.org/en/about-stroke/stroke-symptoms)<br>American Heart Association and American Stroke Association | Spot a stroke with B.E. F.A.S.T.: loss of balance, eye or vision changes, face drooping, arm weakness and speech difficulty mean it is time to call emergency services, even if the symptoms go away. |
 
 ## How the systems connect
 

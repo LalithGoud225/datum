@@ -2,6 +2,7 @@ import { useEffect, useId, useState, type ReactNode, useRef } from "react";
 import { useDatum } from "../lib/store";
 import { Label, Mark, Sources } from "../ui/kit";
 import { href, navigate, useRoute } from "../ui/router";
+import type { Pt } from "./geom";
 import type { Fact, PlateId } from "./parts";
 import type { Mine } from "./personal";
 import { PLATES, PLATE_BY_ID } from "./plates";
@@ -42,7 +43,7 @@ export function SexToggle({ sex, onChange }: { sex: Sex; onChange: (s: Sex) => v
 /** A small set of mutually exclusive views. */
 export function Seg<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: Array<[T, string]>; onChange: (v: T) => void }) {
   return (
-    <div className="seg" role="group" aria-label={label}>
+    <div className={`seg${options.length > 3 ? " seg-many" : ""}`} role="group" aria-label={label}>
       <span className="seg-k" aria-hidden="true">
         {label}
       </span>
@@ -285,5 +286,47 @@ export function Diagram({ title, caption, children, tools, className }: { title:
       <div className="df-body">{children}</div>
       {caption && <figcaption className="df-cap">{caption}</figcaption>}
     </figure>
+  );
+}
+
+/** True when the person has asked the system for less motion. */
+export function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(() => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useEffect(() => {
+    if (typeof matchMedia === "undefined") return;
+    const m = matchMedia("(prefers-reduced-motion: reduce)");
+    const on = () => setReduced(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return reduced;
+}
+
+/** While playing, moves to the next of `values` every `ms`. `values` must be a stable array. */
+export function useCycle<T>(playing: boolean, value: T, values: readonly T[], set: (v: T) => void, ms: number) {
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => set(values[(values.indexOf(value) + 1) % values.length]), ms);
+    return () => clearTimeout(t);
+  }, [playing, value, values, set, ms]);
+}
+
+/** Numbered call-outs for a drawing: a badge, and a leader line to the part when `at` is given. */
+export function Tags<T extends string>({ items, sel, hl, onPick, className }: { items: ReadonlyArray<{ id: T; tag: Pt; at?: Pt | null }>; sel?: T | null; hl?: (id: T) => boolean; onPick?: (id: T) => void; className?: string }) {
+  return (
+    <g className={`hx-tags${className ? ` ${className}` : ""}`}>
+      {items.map((k, i) => (
+        <g key={k.id} className={`hx-tag${sel === k.id ? " is-sel" : hl?.(k.id) ? " is-hl" : ""}`} onClick={onPick ? () => onPick(k.id) : undefined}>
+          {k.at && <path d={`M${k.tag[0]} ${k.tag[1]}L${k.at[0]} ${k.at[1]}`} />}
+          {k.at && <circle className="hx-anchor" cx={k.at[0]} cy={k.at[1]} r={3} />}
+          <g className="hx-badge">
+            <circle cx={k.tag[0]} cy={k.tag[1]} r={13} />
+            <text x={k.tag[0]} y={k.tag[1] + 4.5} textAnchor="middle">
+              {i + 1}
+            </text>
+          </g>
+        </g>
+      ))}
+    </g>
   );
 }

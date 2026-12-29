@@ -137,6 +137,27 @@ const must = (cond, msg) => { if (!cond) throw new Error(msg); };
     must(await page.locator('.ev-table tbody tr').count() >= 25, 'too few sources');
   });
 
+  await step('anatomy atlas: plates read your own data', async () => {
+    await page.goto(BASE + '#/anatomy');
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    await page.goto(BASE + '#/anatomy/eye');
+    await page.getByText(/Your prescription, tested 2 Mar 2026/).waitFor();
+    must((await page.locator('.ey-rx-nums').first().textContent()).includes('−1.25'), 'right sphere not read from the prescription');
+    await page.getByRole('button', { name: /Optic disc/ }).click();
+    await page.getByRole('heading', { name: 'Optic disc' }).waitFor();
+    await page.getByRole('group', { name: 'Show' }).getByRole('button', { name: 'Short sight' }).click();
+    await page.getByRole('heading', { name: /Short sight \(myopia\)/ }).waitFor();
+    await page.goto(BASE + '#/anatomy/brain');
+    await page.getByRole('group', { name: 'Show' }).first().getByRole('button', { name: 'Inside' }).click();
+    await page.getByRole('button', { name: /Thalamus/ }).first().click();
+    await page.getByRole('heading', { name: 'Thalamus' }).waitFor();
+    await page.getByRole('button', { name: /Myelin/ }).first().click();
+    await page.getByText(/Stop 04 of 05/i).waitFor();
+    await page.goto(BASE + '#/system/metabolism');
+    await page.getByRole('link', { name: 'The liver', exact: true }).click();
+    await page.waitForFunction(() => location.hash === '#/anatomy/liver');
+  });
+
   await step('focus: start an experiment', async () => {
     await page.goto(BASE + '#/focus');
     await page.getByRole('button', { name: /Phone out of the bedroom/i }).click();

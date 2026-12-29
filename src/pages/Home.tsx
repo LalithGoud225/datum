@@ -186,6 +186,13 @@ export default function Home() {
               <small>{loggedToday ? "Today is logged." : "Today isn't logged yet."}</small>
             </a>
           </div>
+          <p className="home-atlas">
+            Behind the scores:{" "}
+            <a className="link" href={href("/anatomy")}>
+              the anatomy atlas
+            </a>{" "}
+            draws each organ and walks through how it works, from digestion to the retina.
+          </p>
         </div>
       </section>
 

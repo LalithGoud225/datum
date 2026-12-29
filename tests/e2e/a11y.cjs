@@ -6,8 +6,11 @@ const BASE = (process.argv[2] || process.env.DATUM_URL || 'http://localhost:4173
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const RUNS = {
-  demo: ['/', '/log', '/focus', '/body', '/study', '/review', '/settings', '/system/eyes', '/system/heart', '/evidence'],
-  new: ['/', '/calibrate', '/import'],
+  demo: [
+    '/', '/log', '/focus', '/body', '/study', '/review', '/settings', '/system/eyes', '/system/heart', '/system/metabolism', '/evidence',
+    '/anatomy', '/anatomy/digestion', '/anatomy/liver', '/anatomy/heart', '/anatomy/lungs', '/anatomy/kidney', '/anatomy/brain', '/anatomy/eye',
+  ],
+  new: ['/', '/calibrate', '/import', '/anatomy', '/anatomy/kidney', '/anatomy/brain', '/anatomy/eye'],
 };
 
 (async () => {

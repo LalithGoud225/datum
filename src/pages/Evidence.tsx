@@ -6,12 +6,14 @@ const GROUPS: Array<[string, string[]]> = [
   ["Sleep", ["aasm2015", "windred2024", "tasali2022", "pilcher1996", "rasch2013", "akerstedt2006"]],
   ["Movement and mood", ["who2020", "paluch2022", "noetel2024", "kredlow2015", "chang2012", "goyal2014", "shields2016"]],
   ["Learning", ["dunlosky2013", "biwer2023"]],
-  ["Eyes", ["aoa2023", "aao2020", "talens2023"]],
+  ["Eyes", ["aoa2023", "aao2020", "talens2023", "openstaxEye", "eyerounds", "neiDetach"]],
   ["Heart", ["aha2025", "ahaHeartRate", "ncep2002"]],
   ["Metabolism", ["whoBmi", "who2004", "nice2025", "ashwell2012", "ada", "cdcWeight", "efsa2010", "whoDiet", "iom2011", "endo2024"]],
-  ["Anatomy", ["openstaxAP", "openstaxSkeleton", "openstaxHeart", "openstaxCardiac", "ochs2004", "azevedo2009", "eyerounds", "mosteller1987", "leong2015", "chang2015"]],
+  ["Anatomy", ["openstaxAP", "openstaxSkeleton", "openstaxHeart", "openstaxCardiac", "ochs2004", "mosteller1987", "leong2015", "chang2015"]],
   ["Liver and digestion", ["openstaxLiver", "openstaxStomach", "openstaxBioDigestion", "statpearlsLiver", "michalopoulos2021", "younossi2023", "chalasani2018", "kwo2017", "sterling2006", "rinella2023", "lee2014", "helander2014", "kiela2016", "sender2016", "who2023fibre"]],
-  ["Kidneys", ["openstaxUrine", "kdigo2024"]],
+  ["Lungs", ["openstaxBreathing", "openstaxGasExchange", "whoTobacco"]],
+  ["Kidneys", ["openstaxKidney", "openstaxUrine", "kdigo2024"]],
+  ["Brain", ["openstaxCNS", "openstaxNervous", "openstaxSignal", "azevedo2009", "strokeFast"]],
 ];
 
 export default function Evidence() {

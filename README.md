@@ -20,6 +20,7 @@ Most trackers give you forty charts and leave you to work out what matters. Datu
 - **One lever a week.** The weekly plan starts where one change helps the most systems at once, weighted by how far each system is out of tolerance and by the goals you chose.
 - **Experiments, not guesses.** Run a 14-day trial ("no screens after 23:00") and Datum compares it with the two weeks before, with a proper test, and tells you if it worked or if there isn't enough data yet.
 - **Study and body together.** A study timer prompts a 20-second eye break every 20 minutes and logs your minutes. Your glasses prescription, labs, weight and blood pressure live beside your sleep and mood, because they are one system.
+- **An anatomy atlas.** Eleven organ systems on one textbook-style figure, and seven plates that go deeper: a meal from mouth to colon, the liver's segments and lobules, the heart's chambers and valves, breathing and gas exchange, the nephron, the brain and its neurons, and how the eye focuses. Each plate ends with your own numbers, such as how far each eye sees sharply without glasses.
 - **Revisions.** Like a drawing, you get a new revision letter every week you measure your body, so you can see how the drawing has changed since Rev A.
 
 ![The connection drawing: sleep is this week's lever, with dashed and solid links to mood, learning and metabolism.](docs/img/connect.png)
@@ -29,6 +30,18 @@ Most trackers give you forty charts and leave you to work out what matters. Datu
 | ![Study timer with 25, 45, 50 and 90 minute blocks](docs/img/study.png) | ![Glasses prescription with axis dials and next-exam date](docs/img/eyes.png) | ![Eleven lab markers drawn against their guideline bands](docs/img/labs.png) |
 
 ![Datum on a phone: the drawing, the morning check-in and the study timer.](docs/img/phone.png)
+
+## The anatomy atlas
+
+![The atlas: a front-view figure with eighteen numbered organs, from the brain to the bladder, beside the list of parts on the sheet.](docs/img/atlas.png)
+
+Pick a system to see it on its own, tap any part to read what it does, and step through a process or press play. Every drawing is original, hand-built SVG, and every number on a plate links to its source on the [Evidence](docs/EVIDENCE.md) page.
+
+| Digestion | The liver | The heart | The lungs |
+|---|---|---|---|
+| ![A meal's route drawn in amber from the mouth through the stomach to the coiled small intestine.](docs/img/plate-digestion.png) | ![The liver's eight segments, numbered I to VIII, with the vena cava behind.](docs/img/plate-liver.png) | ![A section through the heart: blood low in oxygen in blue on the right side, rich in oxygen in amber on the left.](docs/img/plate-heart.png) | ![The lungs' lobes and branching airways above the domed diaphragm.](docs/img/plate-lungs.png) |
+| **The kidneys** | **The brain** | **Neurons** | **The eye** |
+| ![A kidney cut open: cortex, pyramids, calyces and pelvis draining into the ureter, with its artery and vein.](docs/img/plate-kidney.png) | ![The left side of the brain: four lobes, the motor and sensory strips, the cerebellum and the brainstem.](docs/img/plate-brain.png) | ![A neuron: dendrites, cell body, an axon wrapped in myelin, and synapses at its end.](docs/img/plate-neuron.png) | ![An eye cut across from above, with light passing the cornea and lens to focus on the fovea.](docs/img/plate-eye.png) |
 
 *Screenshots use the built-in demo data, not a real person.*
 
@@ -93,6 +106,7 @@ The site URL used in social previews comes from the `DATUM_SITE_URL` environment
 | `l` | Log |
 | `f` | Focus |
 | `b` | Body |
+| `a` | Anatomy |
 | `s` | Study |
 | `r` | Review |
 | `,` | Settings |
@@ -100,7 +114,7 @@ The site URL used in social previews comes from the `DATUM_SITE_URL` environment
 
 ## Built with
 
-React 19, TypeScript and Vite. No UI library and no chart library: the contour drawing, connection drawing and charts are hand-built SVG and Canvas. Type is Manrope and JetBrains Mono. Every page is checked with axe against WCAG 2.2 AA and works at 360 px wide.
+React 19, TypeScript and Vite. No UI library and no chart library: the contour drawing, connection drawing, anatomy plates and charts are hand-built SVG and Canvas. Type is Manrope and JetBrains Mono. Every page is checked with axe against WCAG 2.2 AA and works at 360 px wide.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how scoring, links, plans and the drawing work, and [docs/EVIDENCE.md](docs/EVIDENCE.md) for every source behind a number.
 

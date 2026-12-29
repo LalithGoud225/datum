@@ -664,3 +664,9 @@ details[open] > summary.textbtn::before { content: '−'; }
   .band.paper { background: #fff; }
 }
 .rx-line { color: var(--text-muted); margin-bottom: var(--space-3); font-size: 0.95rem; }
+
+/* Links into the anatomy atlas */
+.sys-atlas { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: var(--space-3); }
+.sys-atlas .cell-k { margin-right: 2px; }
+.home-atlas { margin-top: var(--space-4); color: var(--text-muted); }
+.sys-atlas + .sheet-scroll { margin-top: var(--space-4); }

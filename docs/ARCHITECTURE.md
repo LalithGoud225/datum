@@ -22,6 +22,7 @@ check-ins, timer, body, labs, eyes
 | `src/lib/` | Everything that is not UI: types, storage, scoring, links, plans, experiments, labs, eyes, body, dates, statistics |
 | `src/lib/ai/` | The optional Claude calls. Loaded on demand as its own chunk |
 | `src/twin/` | The contour drawing of the body: the 3D ring model and its 2D canvas renderer |
+| `src/anatomy/` | The anatomy atlas: the full-body figure, the seven plates, their shared kit and the geometry helpers |
 | `src/ui/` | Shared UI: the connection drawing, charts, timer parts, form kit, hash router, styles |
 | `src/pages/` | One file per screen |
 | `tests/` | Unit tests (Vitest), and browser checks in `tests/e2e/` (Playwright) |
@@ -109,6 +110,17 @@ Pasted lab text is parsed on the device (`src/lib/labParse.ts`): each line is ma
 
 `src/lib/eyes.ts` reads a glasses prescription: spherical equivalent (sphere + cylinder ÷ 2), the myopia and astigmatism class, and the astigmatism axis (with the rule, against the rule, oblique). The next exam is due 12 months after the last one (AOA 2023 for adults 18–64), and the prescription expiry defaults to 24 months. Any add power written in the exam notes is surfaced in the plan.
 
+## The anatomy atlas
+
+`src/pages/Anatomy.tsx` shows one front-view figure (`src/anatomy/Figure.tsx`) that draws eleven organ systems, and links to seven plates in `src/anatomy/plates/`. Each plate loads as its own chunk.
+
+- **Drawn from geometry.** Shapes are computed rather than traced. `geom.ts` has Catmull-Rom smoothing, path sampling and `reach`, a ray cast to the edge of an outline. The kidney's pyramids sit at even angles inside its bean outline; the airways are a space-filling tree that splits its targets in two at every branch; the eye's muscles leave the globe at their tangent points and run toward the back of the socket.
+- **One kit for every plate.** `shared.tsx` has the plate shell and sections, the numbered tags, the stepper that walks through a process (with play), the segmented switch, and the panel of your own numbers.
+- **Your numbers, read when the page draws.** `personal.ts` turns the stored data into the items at the end of each plate: resting heart rate, blood pressure, sleep, study, screen time, labs and the far point of each eye. Nothing personal is written into the code; the eye plate reads the latest prescription from storage.
+- **Sources.** Every figure on a plate cites an entry in `src/lib/evidence.ts`, so it also appears on the Evidence page.
+- **Accessible drawings.** Each drawing is an image with a title and a description. Every tappable part is also a button in the part list beside it, so a plate works by keyboard and with a screen reader. Motion stops when the system asks for reduced motion.
+- **Phones.** Tags grow by half, text inside the drawings grows, wide figures split or restack, and a switch with four or more options becomes a 2 × 2 grid.
+
 ## Moving data
 
 `src/lib/portable.ts` handles two formats:
@@ -135,7 +147,7 @@ A Vite plugin writes `sw.js` at build time. It precaches the app shell, the font
 
 `npm run test:browser` runs three Playwright scripts in `tests/e2e/` against the production preview, and CI runs them on every push:
 
-- `flow.cjs`: a new user calibrates, checks in, studies through an eye break, adds weight, blood pressure and labs, starts an experiment, exports a backup, and opens a device link in a fresh phone-sized browser. The clock is faked, so it runs in seconds.
+- `flow.cjs`: a new user calibrates, checks in, studies through an eye break, adds weight, blood pressure and labs, opens the atlas (where the eye plate shows the prescription entered at calibration), starts an experiment, exports a backup, and opens a device link in a fresh phone-sized browser. The clock is faked, so it runs in seconds.
 - `a11y.cjs`: axe (WCAG 2.0, 2.1 and 2.2 A and AA, plus best practice) on every page, with demo data and as a new user.
 - `offline.cjs`: the service worker takes control, and pages open with the network off.
 

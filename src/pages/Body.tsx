@@ -352,6 +352,18 @@ function LabsSection() {
             </>
           )}
         </h2>
+        <p className="sys-atlas">
+          <span className="cell-k">Where these come from</span>
+          <a className="link" href={href("/anatomy/liver")}>
+            The liver
+          </a>
+          <a className="link" href={href("/anatomy/kidney")}>
+            The kidneys
+          </a>
+          <a className="link" href={href("/anatomy/heart")}>
+            The heart
+          </a>
+        </p>
         {rows.length > 0 && (
           <div className="sheet-scroll">
             <table className="sheet labs-sheet">
@@ -636,6 +648,14 @@ function RxSection() {
             {current.od.cyl ? ` / ${fmtNum(current.od.cyl, 2)} × ${current.od.axis ?? 0}°` : ""} · OS {fmtNum(current.os.sph, 2)}
             {current.os.cyl ? ` / ${fmtNum(current.os.cyl, 2)} × ${current.os.axis ?? 0}°` : ""}
             {current.pdRight && current.pdLeft ? ` · PD ${current.pdRight}/${current.pdLeft}` : current.pdTotal ? ` · PD ${current.pdTotal}` : ""}
+          </p>
+        )}
+        {!editing && current && (
+          <p className="sys-atlas">
+            <span className="cell-k">What the numbers mean</span>
+            <a className="link" href={href("/anatomy/eye")}>
+              The eye
+            </a>
           </p>
         )}
         {!editing && (

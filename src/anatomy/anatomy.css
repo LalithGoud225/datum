@@ -456,3 +456,473 @@ span.fig-label { cursor: default; }
   .dg-liver .dg-lab { font-size: 19px; }
   .dg-lobule .dg-lab { font-size: 17px; }
 }
+
+/* ───────── Heart ───────── */
+.plate { --poor: color-mix(in srgb, var(--signal) 62%, var(--ink-950)); --rich: color-mix(in srgb, var(--amber) 66%, var(--ink-950)); }
+.dg-heart { min-width: 0; max-width: 620px; margin: 0 auto; }
+.hx-wall { fill: color-mix(in srgb, var(--a-line) 14%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.6; }
+.hx-sep { fill: transparent; }
+.hx-sep.is-hl { fill: color-mix(in srgb, var(--teal) 30%, transparent); }
+.hx-edge { fill: none; stroke: var(--a-line); stroke-width: 3; stroke-linejoin: round; }
+.hx-fill { stroke: none; transition: fill 200ms; }
+.hx-fill.hx-poor { fill: var(--poor); }
+.hx-fill.hx-rich { fill: var(--rich); }
+.hx-fill.is-pick { cursor: pointer; }
+.hx-hl { fill: none; stroke: var(--teal); stroke-width: 3; pointer-events: none; }
+.hx-tube-o { fill: none; stroke: var(--a-line); stroke-linecap: butt; stroke-linejoin: round; }
+.hx-tube-i { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+.hx-poor .hx-tube-i { stroke: var(--poor); }
+.hx-rich .hx-tube-i { stroke: var(--rich); }
+.hx-v.is-hl .hx-tube-o { stroke: var(--teal); }
+.hx-rpv { fill: none; stroke: color-mix(in srgb, var(--amber) 70%, transparent); stroke-width: 2; stroke-dasharray: 6 5; }
+.hx-rpv.is-hl { stroke: var(--teal); }
+.hx-behind { fill: none; stroke: var(--a-line); stroke-opacity: 0.5; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.hx-valve { fill: none; stroke: var(--text-primary); stroke-width: 3.4; stroke-linecap: round; }
+.hx-valve.is-hl { stroke: var(--teal); stroke-width: 4.5; }
+.hx-hit path { fill: none; stroke: transparent; cursor: pointer; }
+.dg-heart .hx-sep { cursor: pointer; }
+.hx-tags path { stroke: var(--text-primary); stroke-width: 1; }
+.hx-tags .hx-anchor { fill: var(--text-primary); }
+.hx-tag { cursor: pointer; }
+.hx-badge circle { fill: var(--ink-950); stroke: var(--text-primary); stroke-width: 1.4; }
+.hx-tag text { font-size: 14px; font-weight: 700; fill: var(--text-primary); }
+.hx-tag.is-hl .hx-badge circle, .hx-tag.is-sel .hx-badge circle { fill: var(--teal); stroke: var(--teal); }
+@media (max-width: 599px) {
+  .hx-badge { transform-box: fill-box; transform-origin: center; transform: scale(1.5); }
+}
+.hx-tag.is-hl text, .hx-tag.is-sel text { fill: var(--ink-950); }
+.hx-tag.is-hl path, .hx-tag.is-sel path { stroke: var(--teal); }
+.hx-route { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.hx-route.is-poor { stroke: color-mix(in srgb, var(--signal) 60%, white); stroke-dasharray: 2 7; }
+.hx-route.is-rich { stroke: var(--amber); stroke-dasharray: 2 7; }
+.hx-cell { transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1); }
+.hx-cell .hc-halo { fill: none; stroke-width: 2; }
+.hx-cell.is-poor .hc-halo { stroke: color-mix(in srgb, var(--signal) 60%, white); }
+.hx-cell.is-rich .hc-halo { stroke: var(--amber); }
+.hx-cell .hc-dot { stroke: var(--ink-950); stroke-width: 2.5; }
+.hx-cell.is-poor .hc-dot { fill: color-mix(in srgb, var(--signal) 60%, white); }
+.hx-cell.is-rich .hc-dot { fill: var(--amber); }
+.hx-frame { padding: 8px; }
+.lg-poor, .lg-rich { width: 16px !important; height: 12px !important; border: 1px solid var(--a-line); }
+.lg-poor { background: var(--poor); }
+.lg-rich { background: var(--rich); }
+
+.key-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.key-list button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 36px; padding: 4px 0; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text-muted); font: inherit; font-size: 0.93rem; text-align: left; cursor: pointer; }
+.key-list button:hover, .key-list button:focus-visible { color: var(--text-primary); }
+.key-list button[aria-pressed="true"] { color: var(--text-primary); border-bottom-color: var(--teal); box-shadow: inset 0 -1px 0 var(--teal); }
+.kl-n { font: 700 0.78rem var(--font-mono); color: var(--teal); min-width: 2ch; }
+
+/* Conduction */
+.hx-cond .hx-fill { fill: color-mix(in srgb, var(--a-line) 8%, var(--ink-950)); }
+.hx-cond .hx-edge { stroke: color-mix(in srgb, var(--a-line) 45%, transparent); }
+.hx-cond .hx-tube-i { stroke: color-mix(in srgb, var(--a-line) 8%, var(--ink-950)); }
+.hx-cond .hx-tube-o { stroke: color-mix(in srgb, var(--a-line) 45%, transparent); }
+.hx-cond .hx-valve { stroke: color-mix(in srgb, var(--a-line) 45%, transparent); }
+.hx-cond .hx-rpv { stroke: color-mix(in srgb, var(--a-line) 35%, transparent); }
+.hx-cond.is-p .sp-ra, .hx-cond.is-p .sp-la, .hx-cond.is-qrs .sp-rv, .hx-cond.is-qrs .sp-lv { fill: color-mix(in srgb, var(--amber) 34%, var(--ink-950)); }
+.hx-wire path { fill: none; stroke: color-mix(in srgb, var(--teal) 40%, transparent); stroke-width: 3; stroke-linecap: round; }
+.hx-wire circle { fill: var(--ink-950); stroke: var(--teal); stroke-width: 3; }
+.hx-wire.is-p .w-atria, .hx-wire.is-qrs .w-down, .hx-wire.is-qrs .w-purk { stroke: var(--teal); stroke-width: 4; }
+.hx-wire.is-p .w-sa, .hx-wire.is-qrs .w-av { fill: var(--teal); }
+.w-lab { font-size: 14px; letter-spacing: 0.08em; fill: var(--text-primary); paint-order: stroke fill; stroke: var(--ink-950); stroke-width: 4px; }
+.df-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ghost.small { min-height: 36px; padding: 4px 14px; font-size: 0.72rem; }
+.df-cap .dg-ecg { min-width: 0; margin-top: 4px; }
+.ecg-trace { fill: none; stroke: color-mix(in srgb, var(--a-line) 55%, transparent); stroke-width: 2; stroke-linejoin: round; }
+.ecg-trace.is-on { stroke: var(--amber); stroke-width: 3; }
+.ecg-hl { fill: color-mix(in srgb, var(--amber) 10%, transparent); }
+.ecg-k { font-size: 14px; font-weight: 700; fill: var(--text-muted); letter-spacing: 0.08em; }
+
+/* Blood pressure map */
+.dg-bp { min-width: 0; margin-top: 10px; }
+.bp-ok { fill: color-mix(in srgb, var(--teal) 16%, var(--ink-950)); }
+.bp-el { fill: color-mix(in srgb, var(--amber) 14%, var(--ink-950)); }
+.bp-s1 { fill: color-mix(in srgb, var(--amber) 26%, var(--ink-950)); }
+.bp-s2 { fill: color-mix(in srgb, var(--amber) 40%, var(--ink-950)); }
+.dg-bp rect { stroke: var(--ink-950); stroke-width: 2; }
+.bp-k { font-size: 12px; letter-spacing: 0.12em; fill: var(--text-primary); }
+.bp-tick { font-size: 12px; fill: var(--text-muted); }
+.bp-axis { font-size: 11px; letter-spacing: 0.1em; fill: var(--text-muted); }
+.bp-pt { fill: var(--a-line); stroke: var(--ink-950); stroke-width: 2; }
+.bp-last circle { fill: var(--text-primary); stroke: var(--ink-950); stroke-width: 2; }
+.bp-last .bp-ring { fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
+.bp-last text { font-size: 14px; font-weight: 700; fill: var(--text-primary); paint-order: stroke fill; stroke: var(--ink-950); stroke-width: 4px; }
+.beats .num { margin: 2px 0 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-cell { transition: none; }
+}
+@media (max-width: 599px) {
+  .key-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ───────── Lungs ───────── */
+.dg-lungs { min-width: 0; max-width: 620px; margin: 0 auto; }
+.ln-heart { fill: none; stroke: var(--a-line); stroke-opacity: 0.45; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.ln-pleura { fill: none; stroke: color-mix(in srgb, var(--a-line) 45%, transparent); stroke-width: 1.2; stroke-dasharray: 3 4; cursor: pointer; }
+.ln-pleura.is-hl { stroke: var(--teal); stroke-width: 2.4; stroke-dasharray: none; }
+.ln-lobe { cursor: pointer; transition: fill 200ms; stroke: none; }
+.ln.is-lobes .lb-rul { fill: color-mix(in srgb, var(--signal) 30%, var(--ink-950)); }
+.ln.is-lobes .lb-rml { fill: color-mix(in srgb, var(--signal) 46%, var(--ink-950)); }
+.ln.is-lobes .lb-rll { fill: color-mix(in srgb, var(--signal) 18%, var(--ink-950)); }
+.ln.is-lobes .lb-lul { fill: color-mix(in srgb, var(--signal) 30%, var(--ink-950)); }
+.ln.is-lobes .lb-lll { fill: color-mix(in srgb, var(--signal) 18%, var(--ink-950)); }
+.ln.is-airways .ln-lobe { fill: color-mix(in srgb, var(--a-line) 10%, var(--ink-950)); }
+.ln .ln-lobe.is-hl { fill: color-mix(in srgb, var(--teal) 34%, var(--ink-950)); }
+.ln-fiss path { fill: none; stroke: var(--a-line); stroke-width: 1.6; }
+.ln.is-airways .ln-fiss path { stroke-opacity: 0.35; }
+.ln-twigs path { fill: none; stroke: color-mix(in srgb, var(--a-line) 55%, transparent); stroke-linecap: round; }
+.ln.is-airways .ln-twigs path { stroke: var(--a-line); }
+.ln-twigs.is-hl path { stroke: var(--teal); }
+.ln-tips circle { fill: color-mix(in srgb, var(--a-line) 40%, transparent); }
+.ln.is-lobes .ln-tips { display: none; }
+.ln.is-airways .ln-tips circle { fill: var(--amber); }
+.ln-out { fill: none; stroke: var(--a-line); stroke-width: 1.8; pointer-events: none; }
+.ln-notch { fill: none; stroke: transparent; stroke-width: 3; }
+.ln-notch.is-hl { stroke: var(--teal); }
+.ln-air path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ln-air-o path { stroke: var(--a-line); }
+.ln-air-o path.is-hl { stroke: var(--teal); }
+.ln-air-i path { stroke: var(--ink-950); }
+.ln-rings path { stroke: color-mix(in srgb, var(--a-line) 70%, transparent); stroke-width: 3; stroke-linecap: round; }
+.ln-larynx { fill: color-mix(in srgb, var(--a-line) 18%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.6; cursor: pointer; }
+.ln-larynx.is-hl { stroke: var(--teal); fill: color-mix(in srgb, var(--teal) 30%, var(--ink-950)); }
+.ln-dia { fill: none; stroke: color-mix(in srgb, var(--amber) 60%, var(--a-line)); stroke-width: 9; stroke-linecap: round; cursor: pointer; }
+.ln-dia.is-hl { stroke: var(--teal); }
+.ln-hit path { fill: none; stroke: transparent; cursor: pointer; }
+
+/* Breathing */
+.dg-chest { min-width: 0; max-width: 600px; margin: 0 auto; }
+.ch-rib { transition: transform 1.6s ease-in-out; }
+.ch-rib path { fill: none; stroke: color-mix(in srgb, var(--a-line) 45%, transparent); stroke-width: 6; stroke-linecap: round; }
+.dg-chest.is-in .ch-rib { transform: translateY(-10px); }
+.ch-spine { stroke: color-mix(in srgb, var(--a-line) 22%, transparent); stroke-width: 14; stroke-dasharray: 10 6; }
+.ch-lungs { transform-origin: 320px 96px; transition: transform 1.6s ease-in-out; }
+.ch-lungs path { fill: color-mix(in srgb, var(--signal) 26%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.8; }
+.dg-chest.is-in .ch-lungs { transform: scale(1.04, 1.09); }
+.ch-trachea { fill: none; stroke: var(--a-line); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.ch-dia { fill: none; stroke: color-mix(in srgb, var(--amber) 60%, var(--a-line)); stroke-width: 10; stroke-linecap: round; transform-origin: 320px 520px; transition: transform 1.6s ease-in-out; }
+.dg-chest.is-in .ch-dia { transform: translateY(24px) scaleY(0.75); }
+.ch-air path { fill: none; stroke: var(--teal); stroke-width: 3; }
+.ch-head { fill: var(--teal); }
+.ch-dia-arrow path { fill: none; stroke: var(--amber); stroke-width: 3; }
+.ch-head2 { fill: var(--amber); }
+.ch-k { font-size: 14px; letter-spacing: 0.12em; fill: var(--text-muted); }
+
+/* Gas exchange */
+.alv { display: grid; grid-template-columns: 320fr 340fr; align-items: center; max-width: 880px; margin: 0 auto; }
+.alv .dg { min-width: 0; width: 100%; height: auto; display: block; }
+@media (max-width: 599px) {
+  .alv { grid-template-columns: 1fr; max-width: 330px; }
+  .al-zoom { display: none; }
+}
+.al-bronchiole { fill: none; stroke: var(--a-line); stroke-width: 18; stroke-linecap: round; }
+.al-sacs circle { fill: color-mix(in srgb, var(--a-line) 12%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.6; }
+.al-cap path { fill: none; stroke-width: 5; stroke-linecap: round; }
+.al-cap .is-poor { stroke: var(--poor); }
+.al-cap .is-mid { stroke: color-mix(in srgb, var(--poor) 50%, var(--rich)); }
+.al-cap .is-rich { stroke: var(--rich); }
+.al-k { font-size: 13px; letter-spacing: 0.1em; fill: var(--text-muted); }
+.al-zoom { fill: none; stroke: var(--a-line); stroke-opacity: 0.5; stroke-dasharray: 4 4; }
+.al-box { fill: none; stroke: var(--a-line); stroke-width: 1.4; }
+.al-air { fill: color-mix(in srgb, var(--a-line) 8%, var(--ink-950)); }
+.al-wall { fill: color-mix(in srgb, var(--a-line) 40%, var(--ink-950)); }
+.al-blood { fill: color-mix(in srgb, var(--poor) 45%, var(--ink-950)); }
+.al-rbc { fill: var(--rich); stroke: var(--ink-950); stroke-width: 2; }
+.al-o2 { fill: none; stroke: var(--amber); stroke-width: 4; }
+.al-co2 { fill: none; stroke: color-mix(in srgb, var(--signal) 60%, white); stroke-width: 4; }
+.al-h1 { fill: var(--amber); }
+.al-h2 { fill: color-mix(in srgb, var(--signal) 60%, white); }
+.al-o2t, .al-co2t { font-size: 20px; font-weight: 700; font-family: var(--font-sans) !important; }
+.al-o2t { fill: var(--amber); }
+.al-co2t { fill: color-mix(in srgb, var(--signal) 60%, white); }
+@media (prefers-reduced-motion: reduce) {
+  .ch-rib, .ch-lungs, .ch-dia { transition: none; }
+}
+
+/* ───────── Kidney ───────── */
+.plate { --urine: color-mix(in srgb, #F2D38A 62%, var(--ink-950)); --urine-line: color-mix(in srgb, #F2D38A 90%, var(--ink-950)); }
+.dg-kidney { min-width: 0; max-width: 620px; margin: 0 auto; }
+.kd-fat { fill: none; stroke: color-mix(in srgb, #F2D38A 40%, transparent); stroke-width: 1.2; stroke-dasharray: 3 5; }
+.kd-cortex { fill: color-mix(in srgb, var(--amber) 34%, var(--ink-950)); cursor: pointer; transition: fill 200ms; }
+.kd-cortex.is-hl { fill: color-mix(in srgb, var(--teal) 30%, var(--ink-950)); }
+.kd-column { fill: transparent; }
+.kd-column.is-hl { fill: color-mix(in srgb, var(--teal) 42%, var(--ink-950)); }
+.kd-pyr { fill: color-mix(in srgb, var(--amber) 17%, var(--ink-950)); stroke: color-mix(in srgb, var(--amber) 55%, var(--ink-950)); stroke-width: 1; cursor: pointer; transition: fill 200ms; }
+.kd-pyr.is-hl { fill: color-mix(in srgb, var(--teal) 34%, var(--ink-950)); stroke: var(--teal); }
+.kd-stria { fill: none; stroke: color-mix(in srgb, var(--amber) 48%, var(--ink-950)); stroke-width: 1.1; pointer-events: none; }
+.kd-sinus { fill: color-mix(in srgb, #F2D38A 13%, var(--ink-950)); pointer-events: none; }
+.kd-papilla { fill: color-mix(in srgb, var(--amber) 55%, var(--ink-950)); pointer-events: none; }
+.kd-papilla.is-hl { fill: var(--teal); }
+.kd-adrenal { fill: color-mix(in srgb, #F2D38A 26%, var(--ink-950)); stroke: color-mix(in srgb, #F2D38A 70%, var(--ink-950)); stroke-width: 1.4; cursor: pointer; }
+.kd-adrenal.is-hl { fill: color-mix(in srgb, var(--teal) 34%, var(--ink-950)); stroke: var(--teal); }
+.kd-capsule { fill: none; stroke: var(--a-line); stroke-width: 2; pointer-events: none; }
+.kd-capsule.is-hl { stroke: var(--teal); stroke-width: 4; }
+
+/* vessels */
+.kd-v path { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+.kd-v .kd-o { stroke: var(--a-line); }
+.kd-rich .kd-i { stroke: var(--rich); }
+.kd-poor .kd-i { stroke: var(--poor); }
+.kd-v.is-hl .kd-sel { stroke: var(--teal); }
+.kd-vlab { font: 700 11px var(--font-mono); letter-spacing: 0.14em; fill: var(--text-primary); opacity: 0.85; }
+.kd-art path { fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 250ms; pointer-events: none; }
+.kd-art-o { stroke: var(--ink-950); stroke-width: 6.5; }
+.kd-art-i { stroke: color-mix(in srgb, var(--amber) 85%, white); stroke-width: 3.5; }
+.kd-art-i.is-arc { stroke-width: 3; }
+.kd-art-i.is-twig { stroke-width: 1.6; }
+.dg-kidney.is-blood .kd-art path { opacity: 1; }
+
+/* collecting system: outline pass, then fill pass */
+.kd-urine path { stroke-linecap: round; stroke-linejoin: round; }
+.kd-uo path { fill: none; stroke: var(--urine-line); }
+.kd-uo .is-hl { stroke: var(--teal); }
+.kd-ui path { fill: none; stroke: var(--urine); cursor: pointer; }
+.kd-uo .kd-cup { stroke-width: 9.5; }
+.kd-ui .kd-cup { stroke-width: 6.5; }
+.kd-uo .kd-stem { stroke-width: 9.5; }
+.kd-ui .kd-stem { stroke-width: 6.5; }
+.kd-uo .kd-major { stroke-width: 15; }
+.kd-ui .kd-major { stroke-width: 12; }
+.kd-uo .kd-ureter { stroke-width: 17; }
+.kd-ui .kd-ureter { stroke-width: 14; }
+.kd-uo .kd-pelvis { fill: var(--urine-line); stroke-width: 3; }
+.kd-ui .kd-pelvis { fill: var(--urine); stroke: none; }
+.kd-flow { fill: none; stroke: transparent; stroke-width: 2.4; stroke-dasharray: 2 7; pointer-events: none; }
+.dg-kidney.is-urine .kd-flow { stroke: var(--ink-950); animation: kd-flow 1.4s linear infinite; }
+@keyframes kd-flow { to { stroke-dashoffset: -18; } }
+.dg-kidney.is-blood .kd-urine { opacity: 0.22; }
+.dg-kidney.is-blood .kd-pyr, .dg-kidney.is-blood .kd-cortex, .dg-kidney.is-urine .kd-pyr, .dg-kidney.is-urine .kd-cortex { fill-opacity: 0.6; }
+.dg-kidney.is-urine .kd-v, .dg-kidney.is-blood .kd-poor { opacity: 0.45; }
+.kd-hit path { fill: none; stroke: transparent; stroke-width: 10; cursor: pointer; }
+.dg-kidney:not(.is-parts) .kd-tags { opacity: 0.3; }
+@media (prefers-reduced-motion: reduce) { .dg-kidney.is-urine .kd-flow { animation: none; } }
+
+/* Nephron */
+.dg-nephron { min-width: 0; max-width: 560px; margin: 0 auto; }
+.nf-cortex { fill: color-mix(in srgb, var(--amber) 12%, var(--ink-950)); }
+.nf-s0 { stop-color: color-mix(in srgb, var(--amber) 16%, var(--ink-950)); }
+.nf-s1 { stop-color: color-mix(in srgb, var(--amber) 38%, var(--ink-950)); }
+.nf-salt { fill: var(--text-primary); }
+.nf-zone { font: 700 12px var(--font-mono); letter-spacing: 0.14em; fill: var(--text-muted); }
+.nf-art { fill: none; stroke: var(--rich); stroke-width: 8; stroke-linecap: round; }
+.nf-art.is-out { stroke: color-mix(in srgb, var(--rich) 60%, var(--poor)); }
+.nf-tube path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.nf-o path { stroke: var(--a-line); stroke-width: 15; }
+.nf-o path.is-on { stroke: var(--teal); stroke-width: 17; }
+.nf-i path { stroke: color-mix(in srgb, var(--a-line) 12%, var(--ink-950)); stroke-width: 10; }
+.nf-i path.is-past { stroke: color-mix(in srgb, #F2D38A 40%, var(--ink-950)); }
+.nf-i path.is-on { stroke: color-mix(in srgb, #F2D38A 70%, var(--ink-950)); }
+.nf-join { fill: none; stroke: var(--a-line); stroke-width: 8; stroke-linecap: round; opacity: 0.6; }
+.nf-capsule { fill: color-mix(in srgb, #F2D38A 18%, var(--ink-950)); stroke: var(--a-line); stroke-width: 3; }
+.nf-capsule.is-on { stroke: var(--teal); stroke-width: 4; }
+.nf-glom circle { fill: none; stroke: var(--rich); stroke-width: 4; }
+.nf-lab text { font-size: 13px; letter-spacing: 0.08em; fill: var(--text-primary); paint-order: stroke fill; stroke: var(--ink-950); stroke-width: 4px; }
+.nf-drop { transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .nf-drop { transition: none; } }
+
+/* eGFR scale */
+.egfr { margin-top: 18px; }
+.egfr-k { position: relative; height: 18px; }
+.egfr-k span { position: absolute; text-align: center; font: 700 12px/1.4 var(--font-mono); color: var(--text-muted); }
+.egfr-bar i { flex: none; border-right: 2px solid var(--ink-950); }
+.egfr-bar .eg-G5 { background: color-mix(in srgb, var(--amber) 70%, var(--ink-950)); }
+.egfr-bar .eg-G4 { background: color-mix(in srgb, var(--amber) 55%, var(--ink-950)); }
+.egfr-bar .eg-G3b { background: color-mix(in srgb, var(--amber) 42%, var(--ink-950)); }
+.egfr-bar .eg-G3a { background: color-mix(in srgb, var(--amber) 30%, var(--ink-950)); }
+.egfr-bar .eg-G2 { background: color-mix(in srgb, var(--teal) 22%, var(--ink-950)); }
+.egfr-bar .eg-G1 { background: color-mix(in srgb, var(--teal) 34%, var(--ink-950)); border-right: 0; }
+
+/* ───────── Brain ───────── */
+.dg-brain { min-width: 0; max-width: 640px; margin: 0 auto; }
+.br-lobe { cursor: pointer; transition: fill 200ms; }
+.lb-frontal { fill: color-mix(in srgb, var(--signal) 34%, var(--ink-950)); }
+.lb-parietal { fill: color-mix(in srgb, var(--teal) 22%, var(--ink-950)); }
+.lb-temporal { fill: color-mix(in srgb, var(--amber) 30%, var(--ink-950)); }
+.lb-occipital { fill: color-mix(in srgb, #A98BF2 30%, var(--ink-950)); }
+.br-lobe.is-hl { fill: color-mix(in srgb, var(--teal) 42%, var(--ink-950)); }
+.br-strip { cursor: pointer; transition: fill 200ms; }
+.br-strip.is-motor { fill: color-mix(in srgb, var(--signal) 52%, var(--ink-950)); }
+.br-strip.is-sensory { fill: color-mix(in srgb, var(--teal) 36%, var(--ink-950)); }
+.br-strip.is-hl { fill: color-mix(in srgb, var(--teal) 58%, var(--ink-950)); }
+.br-sulci path { fill: none; stroke: var(--ink-950); stroke-opacity: 0.55; stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
+.br-fissure { fill: none; stroke: var(--ink-950); stroke-width: 4; stroke-linecap: round; pointer-events: none; }
+.br-border { fill: none; stroke: var(--a-line); stroke-opacity: 0.5; stroke-width: 1.2; stroke-dasharray: 4 5; pointer-events: none; }
+.br-area { fill: color-mix(in srgb, var(--a-line) 30%, transparent); stroke: var(--a-line); stroke-width: 1.4; stroke-dasharray: 3 3; cursor: pointer; }
+.br-area.is-hl { fill: color-mix(in srgb, var(--teal) 55%, transparent); stroke: var(--teal); stroke-dasharray: none; }
+.br-hippo { fill: color-mix(in srgb, #F2D38A 26%, transparent); stroke: #F2D38A; stroke-width: 1.6; stroke-dasharray: 4 3; cursor: pointer; }
+.br-hippo.is-hl { fill: color-mix(in srgb, var(--teal) 50%, transparent); stroke: var(--teal); }
+.br-out { fill: none; stroke: var(--a-line); stroke-width: 1.8; pointer-events: none; }
+.br-cb { fill: color-mix(in srgb, var(--a-line) 20%, var(--ink-950)); cursor: pointer; transition: fill 200ms; }
+.br-cb.is-hl { fill: color-mix(in srgb, var(--teal) 34%, var(--ink-950)); }
+.br-folia path { fill: none; stroke: var(--ink-950); stroke-opacity: 0.6; stroke-width: 2; pointer-events: none; }
+.br-cb-out { fill: none; stroke: var(--a-line); stroke-width: 1.6; pointer-events: none; }
+.br-stem { fill: color-mix(in srgb, var(--a-line) 14%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.6; cursor: pointer; }
+.br-stem.is-hl { fill: color-mix(in srgb, var(--teal) 34%, var(--ink-950)); stroke: var(--teal); }
+.br-k { font: 700 10px var(--font-mono); letter-spacing: 0.14em; fill: var(--text-primary); opacity: 0.78; pointer-events: none; }
+.bi-cortex { fill: color-mix(in srgb, var(--signal) 20%, var(--ink-950)); }
+.bi-cc-o { fill: none; stroke: var(--a-line); stroke-width: 22; stroke-linecap: round; }
+.bi-cc-o.is-hl { stroke: var(--teal); }
+.bi-cc { fill: none; stroke: color-mix(in srgb, var(--a-line) 45%, var(--ink-950)); stroke-width: 18; stroke-linecap: round; cursor: pointer; }
+.bi-fornix { fill: none; stroke: color-mix(in srgb, var(--a-line) 40%, var(--ink-950)); stroke-width: 5; stroke-linecap: round; }
+.bi-thal { fill: color-mix(in srgb, var(--teal) 30%, var(--ink-950)); }
+.bi-hypo { fill: color-mix(in srgb, var(--amber) 38%, var(--ink-950)); }
+.bi-pit { fill: color-mix(in srgb, var(--amber) 58%, var(--ink-950)); }
+.bi-pineal { fill: color-mix(in srgb, #F2D38A 55%, var(--ink-950)); }
+.bi-mid { fill: color-mix(in srgb, var(--a-line) 26%, var(--ink-950)); }
+.bi-pons { fill: color-mix(in srgb, var(--a-line) 34%, var(--ink-950)); }
+.bi-medulla { fill: color-mix(in srgb, var(--a-line) 22%, var(--ink-950)); }
+.bi-thal, .bi-hypo, .bi-pit, .bi-pineal, .bi-mid, .bi-pons, .bi-medulla { stroke: var(--a-line); stroke-width: 1.4; cursor: pointer; transition: fill 200ms; }
+.bi-thal.is-hl, .bi-hypo.is-hl, .bi-pit.is-hl, .bi-pineal.is-hl, .bi-mid.is-hl, .bi-pons.is-hl, .bi-medulla.is-hl { fill: color-mix(in srgb, var(--teal) 48%, var(--ink-950)); stroke: var(--teal); stroke-width: 2.2; }
+.bi-chiasm { fill: color-mix(in srgb, var(--a-line) 40%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1; }
+.bi-stalk { fill: none; stroke: color-mix(in srgb, var(--amber) 58%, var(--ink-950)); stroke-width: 5; stroke-linecap: round; }
+.bi-stalk.is-hl { stroke: var(--teal); }
+.bi-cord { fill: color-mix(in srgb, var(--a-line) 16%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.4; }
+.bi-arbor { fill: none; stroke: color-mix(in srgb, var(--a-line) 55%, var(--ink-950)); stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+.bi-v4 { fill: var(--ink-950); stroke: var(--a-line); stroke-width: 1; }
+
+/* Neuron */
+.dg-neuron { min-width: 0; max-width: 640px; margin: 0 auto; }
+.nr-dend path { fill: none; stroke: color-mix(in srgb, var(--a-line) 70%, var(--ink-950)); stroke-linecap: round; transition: stroke 250ms; }
+.nr-dend.is-on path { stroke: var(--teal); }
+.nr-soma { fill: color-mix(in srgb, var(--a-line) 30%, var(--ink-950)); stroke: var(--a-line); stroke-width: 2; transition: stroke 250ms; }
+.nr-soma.is-on { stroke: var(--teal); stroke-width: 3.5; }
+.nr-nuc { fill: color-mix(in srgb, var(--signal) 50%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.4; }
+.nr-nucleolus { fill: var(--a-line); }
+.nr-axon { fill: none; stroke: color-mix(in srgb, var(--a-line) 70%, var(--ink-950)); stroke-width: 5; }
+.nr-axon-hl { fill: none; stroke: transparent; stroke-width: 5; }
+.nr-axon-hl.is-on { stroke: var(--teal); }
+.nr-hill { fill: color-mix(in srgb, var(--a-line) 30%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.6; }
+.nr-hill.is-on { stroke: var(--teal); fill: color-mix(in srgb, var(--teal) 40%, var(--ink-950)); }
+.nr-myelin rect { fill: color-mix(in srgb, #F2D38A 40%, var(--ink-950)); stroke: color-mix(in srgb, #F2D38A 80%, var(--ink-950)); stroke-width: 1.4; }
+.nr-myelin.is-on rect { stroke: var(--teal); stroke-width: 2.6; }
+.nr-term path { fill: none; stroke: color-mix(in srgb, var(--a-line) 70%, var(--ink-950)); stroke-width: 3; stroke-linecap: round; }
+.nr-term circle { fill: color-mix(in srgb, var(--amber) 50%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.4; }
+.nr-term.is-on path { stroke: var(--teal); }
+.nr-term.is-on circle { stroke: var(--teal); stroke-width: 2.6; }
+.nr-next path { fill: none; stroke: var(--a-line); stroke-opacity: 0.45; stroke-width: 3; stroke-linecap: round; }
+.nr-lab text { font: 700 11px var(--font-mono); letter-spacing: 0.12em; fill: var(--text-muted); }
+.nr-pulse { transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .nr-pulse { transition: none; } }
+
+/* Nights of sleep */
+.nights { margin: 16px 0 0; }
+.nights-chart { width: 100%; height: auto; display: block; }
+.nt-grid path { stroke: var(--line); stroke-width: 1; }
+.nt-grid text, .nt-unit, .nt-day { font: 11px var(--font-mono); fill: var(--text-muted); }
+.nt-bar { fill: var(--signal); }
+.nt-night:hover .nt-bar { fill: color-mix(in srgb, var(--signal) 70%, white); }
+.nt-none { stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
+.nt-line { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 4; }
+.nt-line-k { font: 700 10px var(--font-mono); letter-spacing: 0.1em; fill: var(--amber); }
+
+/* ───────── Eye ───────── */
+.dg-eye { min-width: 0; max-width: 640px; margin: 0 auto; --muscle: #C9707A; }
+.ey-muscle { fill: color-mix(in srgb, var(--muscle) 30%, var(--ink-950)); stroke: color-mix(in srgb, var(--muscle) 62%, var(--ink-950)); stroke-width: 1.2; }
+.ey-sc-o { fill: none; stroke: var(--a-line); stroke-width: 12; }
+.ey-sclera { fill: none; stroke: color-mix(in srgb, var(--a-line) 34%, var(--ink-950)); stroke-width: 9; transition: stroke 200ms; }
+.ey-sclera.is-hl { stroke: color-mix(in srgb, var(--teal) 60%, var(--ink-950)); }
+.ey-nv-o { fill: none; stroke: var(--a-line); stroke-width: 34; }
+.ey-nv-o.is-hl { stroke: var(--teal); }
+.ey-nerve { fill: none; stroke: color-mix(in srgb, #F2D38A 26%, var(--ink-950)); stroke-width: 31; }
+.ey-nerve.is-hl { stroke: color-mix(in srgb, var(--teal) 40%, var(--ink-950)); }
+.ey-vessel { fill: none; stroke-width: 2.4; stroke-linecap: round; }
+.ey-vessel.is-a { stroke: var(--rich); }
+.ey-vessel.is-v { stroke: var(--poor); }
+.ey-vit { fill: color-mix(in srgb, var(--a-line) 7%, var(--ink-950)); cursor: pointer; transition: fill 200ms; }
+.ey-vit.is-hl { fill: color-mix(in srgb, var(--teal) 20%, var(--ink-950)); }
+.ey-aq { fill: color-mix(in srgb, var(--teal) 14%, var(--ink-950)); cursor: pointer; transition: fill 200ms; }
+.ey-aq.is-hl { fill: color-mix(in srgb, var(--teal) 36%, var(--ink-950)); }
+.ey-choroid { fill: none; stroke: color-mix(in srgb, var(--muscle) 58%, var(--ink-950)); stroke-width: 7; }
+.ey-choroid.is-hl { stroke: var(--teal); }
+.ey-retina { fill: none; stroke: color-mix(in srgb, var(--amber) 80%, var(--ink-950)); stroke-width: 4; }
+.ey-retina.is-hl { stroke: var(--teal); }
+.ey-fovea { fill: none; stroke: #F2D38A; stroke-width: 6; stroke-linecap: round; }
+.ey-fovea.is-hl { stroke: var(--teal); }
+.ey-disc { fill: #F2D38A; stroke: var(--ink-950); stroke-width: 1.5; }
+.ey-disc.is-hl { fill: var(--teal); }
+.ey-cornea { fill: none; stroke: color-mix(in srgb, var(--teal) 55%, var(--a-line)); stroke-width: 5; stroke-linecap: round; transition: stroke 200ms; }
+.ey-cornea.is-hl { stroke: var(--teal); stroke-width: 7; }
+.ey-zon { fill: none; stroke: var(--a-line); stroke-opacity: 0.6; stroke-width: 1; }
+.ey-cil { fill: color-mix(in srgb, var(--muscle) 48%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.2; cursor: pointer; transition: fill 200ms; }
+.ey-cil.is-hl { fill: color-mix(in srgb, var(--teal) 50%, var(--ink-950)); stroke: var(--teal); }
+.ey-lens { fill: color-mix(in srgb, var(--a-line) 24%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.6; cursor: pointer; transition: fill 200ms; }
+.ey-lens.is-hl { fill: color-mix(in srgb, var(--teal) 40%, var(--ink-950)); stroke: var(--teal); }
+.ey-iris { fill: none; stroke: color-mix(in srgb, #A98BF2 70%, var(--ink-950)); stroke-width: 7; stroke-linecap: round; }
+.ey-iris.is-hl { stroke: var(--teal); }
+.ey-pupil { fill: none; stroke: var(--a-line); stroke-opacity: 0.45; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.ey-pupil.is-hl { stroke: var(--teal); stroke-opacity: 1; stroke-width: 2.4; }
+.ey-rays path { fill: none; stroke: #F2D38A; stroke-opacity: 0.85; stroke-width: 1.6; pointer-events: none; }
+.ey-k { font: 700 10px var(--font-mono); letter-spacing: 0.14em; fill: var(--text-primary); opacity: 0.72; pointer-events: none; }
+.ey-hit path { fill: none; stroke: transparent; stroke-width: 10; cursor: pointer; pointer-events: stroke; }
+.ey-hit circle { fill: transparent; cursor: pointer; }
+
+/* Focusing */
+.dg-optics { min-width: 0; max-width: 640px; margin: 0 auto; }
+.op-eye { fill: color-mix(in srgb, var(--a-line) 7%, var(--ink-950)); stroke: color-mix(in srgb, var(--a-line) 60%, var(--ink-950)); stroke-width: 6; transition: d 400ms; }
+.op-retina { fill: none; stroke: color-mix(in srgb, var(--amber) 80%, var(--ink-950)); stroke-width: 5; transition: d 400ms; }
+.op-cornea { fill: none; stroke: color-mix(in srgb, var(--teal) 55%, var(--a-line)); stroke-width: 5; transition: d 400ms; }
+.op-lens { fill: color-mix(in srgb, var(--a-line) 24%, var(--ink-950)); stroke: var(--a-line); stroke-width: 1.6; }
+.op-glasses { fill: color-mix(in srgb, var(--teal) 34%, var(--ink-950)); stroke: var(--teal); stroke-width: 1.6; }
+.op-ray { fill: none; stroke: #F2D38A; stroke-width: 1.8; stroke-linejoin: round; transition: d 400ms; }
+.op-ray.is-2 { stroke: var(--teal); stroke-dasharray: 7 5; }
+.op-k, .op-legend text { font: 700 10px var(--font-mono); letter-spacing: 0.14em; fill: var(--text-muted); }
+.op-box { fill: var(--ink-950); stroke: var(--a-line); stroke-opacity: 0.5; }
+.op-spot { fill: #F2D38A; }
+.op-spot.is-blur { fill: color-mix(in srgb, #F2D38A 45%, transparent); filter: blur(4px); }
+@media (prefers-reduced-motion: reduce) { .op-eye, .op-retina, .op-cornea, .op-ray { transition: none; } }
+
+/* Your prescription */
+.ey-rxp { display: grid; gap: 14px; }
+.ey-rx-eyes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ey-rx-eye { display: grid; gap: 8px; align-content: start; }
+.ey-rx-k { font: 700 13px var(--font-mono); letter-spacing: 0.12em; color: var(--text-primary); }
+.ey-rx-k .muted { font-weight: 400; color: var(--text-muted); letter-spacing: 0.04em; }
+.ey-rx-nums { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 18px; }
+.ey-rx-nums dt { font: 400 10px var(--font-mono); letter-spacing: 0.15em; color: var(--text-muted); }
+.ey-rx-nums dd { font: 700 1.05rem var(--font-mono); color: var(--text-primary); }
+.plate .dial { color: var(--text-primary); width: 140px; height: auto; }
+.plate .dial-axis { stroke: var(--teal); }
+.plate .dial-hub { fill: var(--teal); }
+.ey-rx-notes { display: grid; gap: 8px; padding-left: 18px; color: var(--text-muted); font-size: 0.92rem; }
+.ey-rx-notes b { color: var(--text-primary); }
+.far { margin: 0; display: grid; gap: 8px; }
+.far-chart { width: 100%; height: auto; display: block; }
+.far-tick path { stroke: var(--line); stroke-width: 1; }
+.far-tick text, .far-name { font: 11px var(--font-mono); fill: var(--text-muted); }
+.far-name { font-weight: 700; letter-spacing: 0.1em; }
+.far-sharp { fill: var(--teal); }
+.far-part { fill: url(#far-hatch); stroke: color-mix(in srgb, var(--teal) 70%, var(--ink-950)); stroke-width: 1; }
+.far-blur { fill: color-mix(in srgb, var(--text-muted) 22%, transparent); }
+.far-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--text-muted); }
+.far-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.far-sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+.far-sw.is-sharp { background: var(--teal); }
+.far-sw.is-part { background: repeating-linear-gradient(135deg, var(--teal) 0 2px, color-mix(in srgb, var(--teal) 22%, var(--ink-950)) 2px 5px); }
+.far-sw.is-blur { background: color-mix(in srgb, var(--text-muted) 22%, transparent); }
+@media (max-width: 599px) { .ey-rx-eyes { gap: 10px; } .plate .dial { width: 118px; } }
+.far-hatch-bg { fill: color-mix(in srgb, var(--teal) 22%, var(--ink-950)); }
+.far-hatch-ln { stroke: var(--teal); stroke-width: 2.5; }
+@media (max-width: 599px) {
+  .nr-lab text { font-size: 17px; }
+  .nt-grid text, .nt-day, .nt-line-k { font-size: 18px; }
+  .nt-line-sub { display: none; }
+  .br-k { font-size: 14px; }
+  .ey-k, .op-k, .op-legend text { font-size: 16px; }
+  .far-tick text, .far-name { font-size: 20px; }
+  .ey-rx-eyes { grid-template-columns: minmax(0, 1fr); }
+  .ey-rx-eye { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k dial" "nums dial" "note note"; column-gap: 12px; align-items: center; }
+  .ey-rx-k { grid-area: k; }
+  .ey-rx-nums { grid-area: nums; }
+  .ey-rx-eye .dial { grid-area: dial; }
+  .ey-rx-eye .plate-note { grid-area: note; margin-top: 0; }
+}
+/* A switch with four or more options becomes a 2 × 2 grid on phones. */
+@media (max-width: 599px) {
+  .seg-many { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .seg-many .seg-k { display: none; }
+  .seg-many button { border-right: 0; border-bottom: 1px solid var(--line); }
+  .seg-many button:nth-of-type(odd) { border-right: 1px solid var(--line); }
+  .seg-many button:nth-last-of-type(-n + 2) { border-bottom: 0; }
+}

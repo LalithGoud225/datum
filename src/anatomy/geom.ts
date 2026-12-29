@@ -217,3 +217,39 @@ export function ellipse(cx: number, cy: number, rx: number, ry: number, deg = 0)
   }
   return smooth(deg ? rot(pts, deg, cx, cy) : pts, true);
 }
+
+/** Points along a path written only with M, C and Z commands, `per` points per curve. */
+export function pathPoints(d: string, per = 10): Pt[] {
+  const nums = d.match(/-?\d+(\.\d+)?/g)!.map(Number);
+  const pts: Pt[] = [[nums[0], nums[1]]];
+  for (let i = 2; i + 5 < nums.length; i += 6) {
+    const [x0, y0] = pts[pts.length - 1];
+    const [x1, y1, x2, y2, x3, y3] = nums.slice(i, i + 6);
+    for (let k = 1; k <= per; k++) {
+      const t = k / per;
+      const u = 1 - t;
+      pts.push([u * u * u * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3, u * u * u * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3]);
+    }
+  }
+  return pts;
+}
+
+/** Distance from c to the edge of a closed polygon, along a direction in degrees (clockwise on screen). */
+export function reach(polygon: readonly Pt[], c: Pt, deg: number): number {
+  const r = (deg * Math.PI) / 180;
+  const dx = Math.cos(r);
+  const dy = Math.sin(r);
+  let best = Infinity;
+  for (let i = 0; i < polygon.length; i++) {
+    const [ax, ay] = polygon[i];
+    const [bx, by] = polygon[(i + 1) % polygon.length];
+    const ex = bx - ax;
+    const ey = by - ay;
+    const den = dx * ey - dy * ex;
+    if (Math.abs(den) < 1e-9) continue;
+    const t = ((ax - c[0]) * ey - (ay - c[1]) * ex) / den;
+    const s = ((ax - c[0]) * dy - (ay - c[1]) * dx) / den;
+    if (t > 0 && s >= 0 && s <= 1) best = Math.min(best, t);
+  }
+  return best;
+}

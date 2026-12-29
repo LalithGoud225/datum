@@ -11,6 +11,8 @@ import { SYSTEMS, STATUS_LABEL, balloon } from "../lib/systems";
 import { SYSTEM_IDS, type DatumState, type ISODate, type SystemId } from "../lib/types";
 import { fmtNum, weightUnit, weightValue } from "../lib/units";
 import { AxisDial, RangeBar, TimeChart, type Point } from "../ui/charts";
+import type { PlateId } from "../anatomy/parts";
+import { PLATE_BY_ID } from "../anatomy/plates";
 import { Label, Mark, Sources, StatusText } from "../ui/kit";
 import { href } from "../ui/router";
 import { fmtDelta } from "../twin/Twin";
@@ -25,6 +27,17 @@ function series(state: DatumState, asOf: ISODate, days: number, pick: (v: DayVie
     .map((d) => ({ date: d, value: pick(dayView(state, d)) }))
     .filter((p): p is Point => isNum(p.value));
 }
+
+/** The anatomy atlas plates that explain the organs behind each system. */
+const ATLAS: Record<SystemId, PlateId[]> = {
+  learning: ["brain"],
+  mood: ["brain"],
+  sleep: ["brain"],
+  eyes: ["eye"],
+  heart: ["heart", "lungs"],
+  metabolism: ["digestion", "liver", "kidney"],
+  movement: ["heart", "lungs"],
+};
 
 export default function SystemPage({ id: raw }: { id?: string }) {
   const state = useDatum();
@@ -79,6 +92,14 @@ export default function SystemPage({ id: raw }: { id?: string }) {
               </Label>
               <h1 id="sys-title">{sys.name}</h1>
               <p className="lead">{sys.description}</p>
+              <p className="sys-atlas">
+                <span className="cell-k">In the anatomy atlas</span>
+                {ATLAS[id].map((p) => (
+                  <a key={p} className="link" href={href(`/anatomy/${p}`)}>
+                    {PLATE_BY_ID.get(p)?.title}
+                  </a>
+                ))}
+              </p>
             </div>
             <div className={`sys-score panel ${r.status === "drift" || r.status === "off" ? "attn" : r.status === "unknown" ? "quiet" : ""}`}>
               <span className="cell-k">Score this week</span>
